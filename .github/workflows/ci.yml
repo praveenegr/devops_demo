@@ -1,11 +1,10 @@
-'''yaml
+
 name: HTML Website CI
 
 on:
   push:
     branches:
       - master
-
   pull_request:
     branches:
       - master
@@ -20,8 +19,13 @@ jobs:
 
       - name: Check HTML file
         run: |
-          test -f index.html
-          echo "Success! index.html exists."
+          if [ -f index.html ]; then
+            echo "Success! index.html exists."
+          else
+            echo "Error! index.html not found."
+            exit 1
+          fi
 
       - name: Display Success message
-        run: echo "CI workflow completed successfully!"
+        run: |
+          echo "CI workflow completed successfully!"
